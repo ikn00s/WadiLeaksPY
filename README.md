@@ -123,7 +123,7 @@ WadiLeaks was born in the H2020 WADI project, in which I led the work package on
 
 ## Authorship and origin of the material
 
-WadiLeaks (MATLAB) and WadiLeaksPY are the author's own work. The co-registration algorithm GeFolki is the work of ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` is a translation of their MATLAB code, whose original files are kept unmodified in `legacy/matlab-v2.3/GeFolki`. The publications listed above are joint work of the WADI consortium. The example flight was carried out by the author, who owns the images.
+WadiLeaks (MATLAB) and WadiLeaksPY are the author's own work. The co-registration algorithm GeFolki is the work of ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` is a translation of their MATLAB code, whose original files are kept unmodified in `legacy/matlab-v2.3/GeFolki`. The publications listed above are joint work of the WADI consortium. The example flight was piloted by the author, who also processed the images, generated the orthomosaics with Pix4D and owns the data.
 
 ## Use of artificial intelligence
 

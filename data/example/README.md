@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 🇪🇸 [Castellano más abajo](#conjunto-de-datos-de-ejemplo-vuelo-de-dron-en-vale-do-gaio-alentejo-portugal)
 
-Orthomosaics from a UAV flight carried out by the author within the H2020 WADI project, processed with Pix4D, together with the water index obtained with WadiLeaks v2.2 (MATLAB). They are used by [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) and the regression test in `tests/`.
+Orthomosaics from a UAV flight carried out within the H2020 WADI project. The author piloted the flight, processed the images and generated the orthomosaics with Pix4D. They come together with the water index obtained with WadiLeaks v2.2 (MATLAB). They are used by [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) and the regression test in `tests/`.
 
 ## Files
 
@@ -24,7 +24,7 @@ The files have been recompressed losslessly (DEFLATE) to reduce their size; the 
 
 ## Cameras
 
-The flight was carried out by the author with a UAV carrying two cameras:
+The author piloted the flight with a UAV carrying two cameras:
 
 | Camera | Band used | Centre wavelength | Bandwidth (FWHM) | Notes |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ The images are the property of the author, who distributes them with the softwar
 
 # Conjunto de datos de ejemplo: vuelo de dron en Vale do Gaio (Alentejo, Portugal)
 
-Ortomosaicos de un vuelo de dron realizado por el autor en el proyecto H2020 WADI, procesados con Pix4D, junto con el índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
+Ortomosaicos de un vuelo de dron realizado en el proyecto H2020 WADI. El autor pilotó el vuelo, procesó las imágenes y generó los ortomosaicos con Pix4D. Se acompañan junto con el índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
 
 ## Archivos
 
@@ -77,7 +77,7 @@ Los archivos se han recomprimido sin pérdidas (DEFLATE) para reducir su tamaño
 
 ## Cámaras
 
-El vuelo lo realizó el autor con un dron que llevaba dos cámaras:
+El autor pilotó el vuelo con un dron que llevaba dos cámaras:
 
 | Cámara | Banda usada | Longitud de onda central | Ancho de banda (FWHM) | Notas |
 |---|---|---|---|---|
