@@ -123,7 +123,7 @@ WadiLeaks nació en el proyecto H2020 WADI, en el que fui responsable del paquet
 
 ## Autoría y origen del material
 
-WadiLeaks (MATLAB) y WadiLeaksPY son obra del autor. El algoritmo de corregistro GeFolki es obra de ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` es una traducción de su código MATLAB, cuyos archivos originales se conservan sin modificar en `legacy/matlab-v2.3/GeFolki`. Las publicaciones citadas y los datos del vuelo de ejemplo son trabajo conjunto del consorcio WADI.
+WadiLeaks (MATLAB) y WadiLeaksPY son obra del autor. El algoritmo de corregistro GeFolki es obra de ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` es una traducción de su código MATLAB, cuyos archivos originales se conservan sin modificar en `legacy/matlab-v2.3/GeFolki`. Las publicaciones citadas son trabajo conjunto del consorcio WADI. El vuelo de ejemplo lo realizó el autor, propietario de las imágenes.
 
 ## Uso de inteligencia artificial
 

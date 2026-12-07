@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 🇪🇸 [Castellano más abajo](#conjunto-de-datos-de-ejemplo-vuelo-de-dron-en-vale-do-gaio-alentejo-portugal)
 
-Orthomosaics from a UAV flight of the H2020 WADI project, processed with Pix4D, together with the water index obtained with WadiLeaks v2.2 (MATLAB). They are used by [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) and the regression test in `tests/`.
+Orthomosaics from a UAV flight carried out by the author within the H2020 WADI project, processed with Pix4D, together with the water index obtained with WadiLeaks v2.2 (MATLAB). They are used by [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) and the regression test in `tests/`.
 
 ## Files
 
@@ -18,9 +18,21 @@ Orthomosaics from a UAV flight of the H2020 WADI project, processed with Pix4D, 
 | `WI.tif` | Water index produced by WadiLeaks v2.2 (reference output) | 3037 × 1779 | — | none (v2.2 did not keep it) |
 | `WI_DR.tif` | `WI.tif` with its dynamic range limited to [0, max] (negative values set to NaN) | 3037 × 1779 | — | none |
 
-No-data value of the inputs: −10000. The band wavelengths are those of the MicaSense RedEdge 3 and FLIR Vue Pro R cameras flown on the WADI UAV (Krapez et al., *Sensors* 2022).
+No-data value of the inputs: −10000.
 
 The files have been recompressed losslessly (DEFLATE) to reduce their size; the pixel values, georeference and no-data value are identical to the Pix4D and MATLAB originals.
+
+## Cameras
+
+The flight was carried out by the author with a UAV carrying two cameras:
+
+| Camera | Band used | Centre wavelength | Bandwidth (FWHM) | Notes |
+|---|---|---|---|---|
+| MicaSense RedEdge 3 | Red (file suffix `_3`) | 668 nm | 10 nm (663–673 nm) | 5-band multispectral camera; reflectance calibrated in Pix4D with a reference panel |
+| MicaSense RedEdge 3 | Near infrared (file suffix `_4`) | 840 nm | 40 nm (820–860 nm) | |
+| FLIR Vue Pro R 336 | Thermal infrared | — | 7.5–13.5 µm | Radiometric, 336 × 256 px, 6.8 mm lens, 45° field of view, 30 Hz |
+
+The other RedEdge 3 bands (blue 475 nm, green 560 nm, red edge 717 nm) are not needed by the T-VI method with OSAVI or NDVI and are not included.
 
 ## Where and when
 
@@ -40,13 +52,13 @@ Deduced from the outputs themselves and reproduced by WadiLeaksPY (99.8 % of pix
 
 ## Use and citation
 
-These data are distributed with the software, under the same terms, to test and reproduce its results. If you use them, please cite Krapez et al. (2022), *Sensors* 22(3):1057, [doi:10.3390/s22031057](https://doi.org/10.3390/s22031057). Further WADI data are available in the [Zenodo community h2020-wadiproject](https://zenodo.org/communities/h2020-wadiproject/).
+The images are the property of the author, who distributes them with the software, under the same terms, to test and reproduce its results. If you use them, please cite Krapez et al. (2022), *Sensors* 22(3):1057, [doi:10.3390/s22031057](https://doi.org/10.3390/s22031057). Further WADI data are available in the [Zenodo community h2020-wadiproject](https://zenodo.org/communities/h2020-wadiproject/).
 
 ---
 
 # Conjunto de datos de ejemplo: vuelo de dron en Vale do Gaio (Alentejo, Portugal)
 
-Ortomosaicos de un vuelo de dron del proyecto H2020 WADI, procesados con Pix4D, junto con el índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
+Ortomosaicos de un vuelo de dron realizado por el autor en el proyecto H2020 WADI, procesados con Pix4D, junto con el índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
 
 ## Archivos
 
@@ -58,9 +70,21 @@ Ortomosaicos de un vuelo de dron del proyecto H2020 WADI, procesados con Pix4D, 
 | `WI.tif` | Índice de agua obtenido con WadiLeaks v2.2 (salida de referencia) | 3037 × 1779 | — | ninguna (la v2.2 no la conservaba) |
 | `WI_DR.tif` | `WI.tif` con el rango dinámico limitado a [0, máx] (negativos a NaN) | 3037 × 1779 | — | ninguna |
 
-Valor sin datos de las entradas: −10000. Las longitudes de onda son las de las cámaras MicaSense RedEdge 3 y FLIR Vue Pro R embarcadas en el dron de WADI (Krapez et al., *Sensors* 2022).
+Valor sin datos de las entradas: −10000.
 
 Los archivos se han recomprimido sin pérdidas (DEFLATE) para reducir su tamaño; los valores de los píxeles, la georreferencia y el valor sin datos son idénticos a los originales de Pix4D y MATLAB.
+
+## Cámaras
+
+El vuelo lo realizó el autor con un dron que llevaba dos cámaras:
+
+| Cámara | Banda usada | Longitud de onda central | Ancho de banda (FWHM) | Notas |
+|---|---|---|---|---|
+| MicaSense RedEdge 3 | Rojo (sufijo de archivo `_3`) | 668 nm | 10 nm (663–673 nm) | Cámara multiespectral de 5 bandas; reflectancia calibrada en Pix4D con un panel de referencia |
+| MicaSense RedEdge 3 | Infrarrojo cercano (sufijo de archivo `_4`) | 840 nm | 40 nm (820–860 nm) | |
+| FLIR Vue Pro R 336 | Infrarrojo térmico | — | 7,5–13,5 µm | Radiométrica, 336 × 256 px, óptica de 6,8 mm, campo de visión de 45°, 30 Hz |
+
+Las demás bandas de la RedEdge 3 (azul 475 nm, verde 560 nm, borde rojo 717 nm) no son necesarias para el método T-VI con OSAVI o NDVI y no se incluyen.
 
 ## Dónde y cuándo
 
@@ -80,4 +104,4 @@ Deducido de las propias salidas y reproducido por WadiLeaksPY (99,8 % de los pí
 
 ## Uso y cita
 
-Estos datos se distribuyen con el software, en sus mismas condiciones, para probarlo y reproducir sus resultados. Si los usas, cita Krapez et al. (2022), *Sensors* 22(3):1057, [doi:10.3390/s22031057](https://doi.org/10.3390/s22031057). Hay más datos de WADI en la [comunidad de Zenodo h2020-wadiproject](https://zenodo.org/communities/h2020-wadiproject/).
+Las imágenes son propiedad del autor, que las distribuye con el software, en sus mismas condiciones, para probarlo y reproducir sus resultados. Si los usas, cita Krapez et al. (2022), *Sensors* 22(3):1057, [doi:10.3390/s22031057](https://doi.org/10.3390/s22031057). Hay más datos de WADI en la [comunidad de Zenodo h2020-wadiproject](https://zenodo.org/communities/h2020-wadiproject/).

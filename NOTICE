@@ -42,8 +42,10 @@ G. Brigot, E. Colin-Koeniguer, A. Plyer, F. Janez, IEEE J. Sel. Top. Appl.
 Earth Obs. Remote Sens. 9 (2016) 2923-2939. doi:10.1109/JSTARS.2016.2578362
 legacy/matlab-v2.3/GeFolki/ contains the unmodified original GeFolki files.
 
-The example data set (data/example) comes from a UAV flight of the H2020
-WADI project; if you use it, please cite the publication above.
+The example data set (data/example) comes from a UAV flight carried out by the
+author within the H2020 WADI project (MicaSense RedEdge 3 and FLIR Vue Pro R
+336 cameras); the images are the property of the author. If you use them,
+please cite the publication above.
 
 Pix4D, MATLAB, QGIS and ArcGIS are trademarks of their respective owners.
 
