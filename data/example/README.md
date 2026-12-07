@@ -38,7 +38,7 @@ The other RedEdge 3 bands (blue 475 nm, green 560 nm, red edge 717 nm) are not n
 
 - **Location** (from the georeference): image centre at 38.2585° N, 8.1066° W, about 11 km east-southeast of Torrão (Alcácer do Sal), Alentejo, Portugal; covered area ≈ 450 m × 260 m. The area belongs to the Vale do Gaio hydraulic circuit of the Alqueva irrigation system, operated by EDIA, one of the two WADI demonstration sites.
 - **Date and time:** **11 September 2019**, around 12:13 UTC (13:13 local time), during the second WADI campaign in Portugal. Confirmed by the author and by the metadata of the raw RedEdge images (e.g. `IMG_0027`: 2019-09-11 12:12:58, GPS time); the orthomosaics carry no acquisition date because Pix4D does not write it. The reservoir in the centre of the scene is the Barras reservoir (Vale do Gaio district) shown in Figures 19 and 20 of Krapez et al. (2022).
-- **Flight altitude:** 100 m above ground level (GPS altitude of the camera ≈ 279 m above sea level). At that height the native ground sampling distance is ≈ 6.9 cm for the RedEdge and ≈ 25 cm for the Vue Pro R 336 (17 µm pixels, 6.8 mm lens); the orthomosaics were exported by Pix4D at 7.4 cm and 13.4 cm.
+- **Flight altitude:** 100 m above ground level (GPS altitude of the camera ≈ 279 m above sea level). At that height the native ground sampling distance is ≈ 6.8 cm for the RedEdge (3.75 µm pixels) and ≈ 25 cm for the Vue Pro R 336 (17 µm pixels, 6.8 mm lens); the orthomosaics were exported by Pix4D at 7.4 cm and 13.4 cm.
 
 ## Processing used for the reference outputs
 
@@ -91,7 +91,7 @@ Las demás bandas de la RedEdge 3 (azul 475 nm, verde 560 nm, borde rojo 717 nm)
 
 - **Lugar** (según la georreferencia): centro de la imagen en 38,2585° N, 8,1066° O, unos 11 km al este-sureste de Torrão (Alcácer do Sal), Alentejo, Portugal; superficie cubierta ≈ 450 m × 260 m. La zona pertenece al circuito hidráulico de Vale do Gaio del sistema de regadío de Alqueva, gestionado por EDIA, uno de los dos emplazamientos de demostración de WADI.
 - **Fecha y hora:** **11 de septiembre de 2019**, hacia las 12:13 UTC (13:13 hora local), durante la segunda campaña de WADI en Portugal. Confirmado por el autor y por los metadatos de las imágenes originales de la RedEdge (p. ej. `IMG_0027`: 2019-09-11 12:12:58, hora GPS); los ortomosaicos no guardan la fecha porque Pix4D no la escribe. La balsa del centro de la escena es el embalse de Barras (distrito de Vale do Gaio) de las figuras 19 y 20 de Krapez et al. (2022).
-- **Altura de vuelo:** 100 m sobre el terreno (altitud GPS de la cámara ≈ 279 m sobre el nivel del mar). A esa altura el tamaño de píxel nativo en el terreno es ≈ 6,9 cm para la RedEdge y ≈ 25 cm para la Vue Pro R 336 (píxel de 17 µm, óptica de 6,8 mm); Pix4D exportó los ortomosaicos a 7,4 cm y 13,4 cm.
+- **Altura de vuelo:** 100 m sobre el terreno (altitud GPS de la cámara ≈ 279 m sobre el nivel del mar). A esa altura el tamaño de píxel nativo en el terreno es ≈ 6,8 cm para la RedEdge (píxel de 3,75 µm) y ≈ 25 cm para la Vue Pro R 336 (píxel de 17 µm, óptica de 6,8 mm); Pix4D exportó los ortomosaicos a 7,4 cm y 13,4 cm.
 
 ## Procesado de las salidas de referencia
 
