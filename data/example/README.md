@@ -37,7 +37,7 @@ The other RedEdge 3 bands (blue 475 nm, green 560 nm, red edge 717 nm) are not n
 ## Where and when
 
 - **Location** (from the georeference): image centre at 38.2585° N, 8.1066° W, about 11 km east-southeast of Torrão (Alcácer do Sal), Alentejo, Portugal; covered area ≈ 450 m × 260 m. The area belongs to the Vale do Gaio hydraulic circuit of the Alqueva irrigation system, operated by EDIA, one of the two WADI demonstration sites.
-- **Date:** the orthomosaics carry no acquisition date (Pix4D does not write it). The reservoir in the centre of the scene matches the Barras reservoir (Vale do Gaio district) shown in Figures 19 and 20 of Krapez et al. (2022), where the UAV flight is dated **11 September 2019**; this is therefore the most likely date, pending confirmation.
+- **Date:** **September 2019**, during the second WADI campaign in Portugal. The orthomosaics carry no acquisition date (Pix4D does not write it) and the exact day was not recorded; it was probably 11 September 2019, the date of the UAV flight over the Barras reservoir (Vale do Gaio district) shown in Figures 19 and 20 of Krapez et al. (2022), which matches the reservoir in the centre of the scene.
 
 ## Processing used for the reference outputs
 
@@ -89,7 +89,7 @@ Las demás bandas de la RedEdge 3 (azul 475 nm, verde 560 nm, borde rojo 717 nm)
 ## Dónde y cuándo
 
 - **Lugar** (según la georreferencia): centro de la imagen en 38,2585° N, 8,1066° O, unos 11 km al este-sureste de Torrão (Alcácer do Sal), Alentejo, Portugal; superficie cubierta ≈ 450 m × 260 m. La zona pertenece al circuito hidráulico de Vale do Gaio del sistema de regadío de Alqueva, gestionado por EDIA, uno de los dos emplazamientos de demostración de WADI.
-- **Fecha:** los ortomosaicos no guardan la fecha de adquisición (Pix4D no la escribe). La balsa del centro de la escena coincide con el embalse de Barras (distrito de Vale do Gaio) de las figuras 19 y 20 de Krapez et al. (2022), donde el vuelo del dron está fechado el **11 de septiembre de 2019**; es por tanto la fecha más probable, pendiente de confirmar.
+- **Fecha:** **septiembre de 2019**, durante la segunda campaña de WADI en Portugal. Los ortomosaicos no guardan la fecha de adquisición (Pix4D no la escribe) y el día exacto no quedó registrado; probablemente fue el 11 de septiembre de 2019, fecha del vuelo de dron sobre el embalse de Barras (distrito de Vale do Gaio) de las figuras 19 y 20 de Krapez et al. (2022), que coincide con la balsa del centro de la escena.
 
 ## Procesado de las salidas de referencia
 

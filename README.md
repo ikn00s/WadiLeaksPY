@@ -78,7 +78,7 @@ wi = pipeline.step7_water_index(vi, tir, wet, dry)
 
 The complete scripts are in [`examples/`](examples). The desktop application is under development.
 
-**Example data.** [`data/example`](data/example) contains the NIR, red and thermal orthomosaics of a WADI UAV flight over the Vale do Gaio area (Alentejo, Portugal; most likely 11 September 2019) and the water index produced with WadiLeaks v2.2, so that the results can be reproduced:
+**Example data.** [`data/example`](data/example) contains the NIR, red and thermal orthomosaics of a WADI UAV flight over the Vale do Gaio area (Alentejo, Portugal; September 2019) and the water index produced with WadiLeaks v2.2, so that the results can be reproduced:
 
 ```bash
 python examples/reproducir_ejemplo.py data/example out
