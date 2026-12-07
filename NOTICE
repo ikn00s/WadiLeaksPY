@@ -1,0 +1,60 @@
+WadiLeaks
+Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+
+WadiLeaks is free software, licensed under the GNU General Public License,
+version 3 or (at your option) any later version (see LICENSE), together with
+the following ADDITIONAL TERMS, which are permitted by section 7 of the GNU
+GPL version 3.
+
+--------------------------------------------------------------------------
+ADDITIONAL TERMS (GNU GPLv3, section 7)
+--------------------------------------------------------------------------
+
+1. Author attribution (section 7(b)).
+   Any copy or modified version of WadiLeaks, in source or object form, must
+   preserve, intact and legible:
+     a) the author attribution "WadiLeaks, by Javier Sanchis Muñoz
+        <javio@javio.org>" contained in the source-file headers;
+     b) this NOTICE file;
+     c) the reference to the software and to the publication
+          J.-C. Krapez, J. Sanchis Muñoz, et al., "Multispectral Optical
+          Remote Sensing for Water-Leak Detection", Sensors 22(3):1057,
+          2022. doi:10.3390/s22031057
+        wherever the program displays its "Appropriate Legal Notices"
+        (e.g. an "About" dialog, a "--version" or "--help" output) and in the
+        documentation accompanying any distribution.
+
+2. Marking of modified versions (section 7(c)).
+   Modified versions must be marked in reasonable ways as different from
+   the original version (for example, by a changed name or version string
+   and a statement of the changes made and their date), and must not be
+   presented as the original work of the author.
+
+These terms do not restrict the use of the program for any purpose.
+
+--------------------------------------------------------------------------
+CITATION REQUEST
+--------------------------------------------------------------------------
+If you use WadiLeaks, or results produced with it, in scientific work,
+please cite the software and the publication above. Machine-readable
+citation metadata is provided in CITATION.cff. (This is a request made in
+accordance with academic practice, in addition to the binding terms above.)
+
+--------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------
+wadileaks/gefolki.py is a Python translation of GeFolki
+  Copyright (C) 2016 Elise Koeniguer, Aurélien Plyer (ONERA),
+  GPL-3.0-or-later. Reference: G. Brigot, E. Colin-Koeniguer, A. Plyer,
+  F. Janez, "Adaptation and evaluation of an optical flow method applied to
+  co-registration of forest remote sensing images", IEEE J. Sel. Top. Appl.
+  Earth Obs. Remote Sens. 9 (2016) 2923-2939. doi:10.1109/JSTARS.2016.2578362
+legacy/matlab-v2.2/GeFolki/ contains the unmodified original GeFolki files.
+
+--------------------------------------------------------------------------
+Resumen en castellano: WadiLeaks es software libre bajo GPLv3 o posterior.
+Como términos adicionales (art. 7 de la GPLv3), toda copia o versión
+modificada debe conservar la atribución al autor, este archivo NOTICE y la
+referencia a la publicación indicada, y las versiones modificadas deben
+identificarse como tales. Si usas WadiLeaks en trabajos científicos, por
+favor cítalo (ver CITATION.cff).

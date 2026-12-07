@@ -1,0 +1,17 @@
+# WadiLeaks - Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+# Datos de vuelo y resultados: no se suben al repositorio
+data/
+salida*/
+out*/
+*.tif
+*.tiff
+!tests/data/*.tif

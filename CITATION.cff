@@ -1,0 +1,158 @@
+# WadiLeaks - Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+cff-version: 1.2.0
+message: >-
+  If you use WadiLeaks or results obtained with it, please cite both the
+  software and the article listed under preferred-citation.
+type: software
+title: "WadiLeaks: water-leak detection with thermal and multispectral imagery (T-VI triangle/trapezoid method)"
+abstract: >-
+  WadiLeaks maps a water index (WI) from co-registered thermal infrared and
+  red/near-infrared imagery using the Temperature-Vegetation Index
+  (triangle/trapezoid) method, to reveal high-moisture areas related to
+  water leaks. Version 3 is a new implementation in Python of the original
+  MATLAB software (v2.2) developed within the H2020 WADI project.
+authors:
+  - family-names: "Sanchis Muñoz"
+    given-names: "Javier"
+    email: "javio@javio.org"
+version: "3.0.0.dev0"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/ikn00s/WadiLeaksPY"
+keywords:
+  - remote sensing
+  - water leak detection
+  - thermal infrared
+  - triangle method
+  - trapezoid method
+  - T-VI
+  - soil moisture
+  - UAV
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Krapez"
+      given-names: "Jean-Claude"
+    - family-names: "Sanchis Muñoz"
+      given-names: "Javier"
+    - family-names: "Mazel"
+      given-names: "Christophe"
+    - family-names: "Chatelard"
+      given-names: "Christian"
+    - family-names: "Déliot"
+      given-names: "Philippe"
+    - family-names: "Frédéric"
+      given-names: "Yves-Michel"
+    - family-names: "Barillot"
+      given-names: "Philippe"
+    - family-names: "Hélias"
+      given-names: "Franck"
+    - family-names: "Barba Polo"
+      given-names: "Juan"
+    - family-names: "Olichon"
+      given-names: "Vincent"
+    - family-names: "Serra"
+      given-names: "Guillaume"
+    - family-names: "Brignolles"
+      given-names: "Céline"
+    - family-names: "Carvalho"
+      given-names: "Alexandra"
+    - family-names: "Carreira"
+      given-names: "Duarte"
+    - family-names: "Oliveira"
+      given-names: "Anabela"
+    - family-names: "Alves"
+      given-names: "Elsa"
+    - family-names: "Fortunato"
+      given-names: "André B."
+    - family-names: "Azevedo"
+      given-names: "Alberto"
+    - family-names: "Benetazzo"
+      given-names: "Paolo"
+    - family-names: "Bertoni"
+      given-names: "Alessandro"
+    - family-names: "Le Goff"
+      given-names: "Isabelle"
+  title: "Multispectral Optical Remote Sensing for Water-Leak Detection"
+  journal: "Sensors"
+  volume: 22
+  issue: 3
+  start: 1057
+  year: 2022
+  doi: "10.3390/s22031057"
+references:
+  - type: conference-paper
+    authors:
+      - family-names: "Krapez"
+        given-names: "Jean-Claude"
+      - family-names: "Sanchis Muñoz"
+        given-names: "Javier"
+      - family-names: "Chatelard"
+        given-names: "Christian"
+      - family-names: "Mazel"
+        given-names: "Christophe"
+      - family-names: "Olichon"
+        given-names: "Vincent"
+      - family-names: "Barba Polo"
+        given-names: "Juan"
+      - family-names: "Frédéric"
+        given-names: "Yves-Michel"
+      - family-names: "Coiro"
+        given-names: "E."
+      - family-names: "Carreira"
+        given-names: "Duarte"
+      - family-names: "Carvalho"
+        given-names: "Alexandra"
+    title: "Assessment of the Triangle Method (T-VI) for Detection of Water Leaks from Airplane and UAV"
+    collection-title: "IGARSS 2020 - 2020 IEEE International Geoscience and Remote Sensing Symposium"
+    start: 4715
+    end: 4718
+    year: 2020
+    doi: "10.1109/IGARSS39084.2020.9323349"
+  - type: conference-paper
+    authors:
+      - family-names: "Chatelard"
+        given-names: "Christian"
+      - family-names: "Sanchis Muñoz"
+        given-names: "Javier"
+      - family-names: "Krapez"
+        given-names: "Jean-Claude"
+      - family-names: "Mazel"
+        given-names: "Christophe"
+      - family-names: "Olichon"
+        given-names: "Vincent"
+      - family-names: "Barba Polo"
+        given-names: "Juan"
+      - family-names: "Frédéric"
+        given-names: "Yves-Michel"
+      - family-names: "Hélias"
+        given-names: "Franck"
+      - family-names: "Barillot"
+        given-names: "Philippe"
+      - family-names: "Le Goff"
+        given-names: "Isabelle"
+      - family-names: "Serra"
+        given-names: "Guillaume"
+    title: "Leak Detection in Water Transmission Systems by Multispectral Remote Sensing with Airplane and UAV"
+    collection-title: "IGARSS 2019 - 2019 IEEE International Geoscience and Remote Sensing Symposium"
+    start: 7124
+    end: 7127
+    year: 2019
+    doi: "10.1109/IGARSS.2019.8900288"
+  - type: article
+    authors:
+      - family-names: "Brigot"
+        given-names: "Guillaume"
+      - family-names: "Colin-Koeniguer"
+        given-names: "Elise"
+      - family-names: "Plyer"
+        given-names: "Aurélien"
+      - family-names: "Janez"
+        given-names: "Fabrice"
+    title: "Adaptation and Evaluation of an Optical Flow Method Applied to Co-Registration of Forest Remote Sensing Images"
+    journal: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+    volume: 9
+    start: 2923
+    end: 2939
+    year: 2016
+    doi: "10.1109/JSTARS.2016.2578362"

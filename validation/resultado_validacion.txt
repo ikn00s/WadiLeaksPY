@@ -1,0 +1,29 @@
+WadiLeaks - Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+SPDX-License-Identifier: GPL-3.0-or-later
+Resultado de validation/compare_with_octave.py (código MATLAB v2.2 en Octave vs. Python)
+
+Paso 1-2: preprocesado
+  rango dinámico         OK   máx |dif| = 0.00e+00  (escala 32)
+  fondo -9999 -> 0       OK   máx |dif| = 0.00e+00  (escala 32)
+  fondo NaN -> -1        OK   máx |dif| = 0.00e+00  (escala 1e+04)
+  normalizar máx-mín     OK   máx |dif| = 0.00e+00  (escala 1)
+  normalizar 14 bits     OK   máx |dif| = 0.00e+00  (escala 0.002)
+Paso 4: índices de vegetación
+  NDVI                   OK   máx |dif| = 0.00e+00  (escala 0.67)
+  OSAVI                  OK   máx |dif| = 0.00e+00  (escala 0.54)
+  MCARI                  OK   máx |dif| = 0.00e+00  (escala 0.33)
+  TCARI                  OK   máx |dif| = 0.00e+00  (escala 0.39)
+  MCARI-OSAVI            OK   máx |dif| = 0.00e+00  (escala 0.53)
+  TCARI-OSAVI            OK   máx |dif| = 0.00e+00  (escala 0.66)
+Pasos 7-8: índice de agua y segmentación
+  WI                     OK   máx |dif| = 0.00e+00  (escala 0.79)
+  WI segmentado          OK   máx |dif| = 0.00e+00  (escala 0.79)
+Paso 3: remuestreo y GeFolki
+  imresize reducir       OK   máx |dif| = 0.00e+00  (escala 0.56)
+  imresize ampliar       OK   máx |dif| = 0.00e+00  (escala 0.57)
+  flujo GeFolki          OK   máx |dif| = 7.11e-15  (escala 7.9)
+  remuestreo flujo       OK   máx |dif| = 5.96e-08  (escala 0.55)
+  flujo GeFolki (contr.) OK   máx |dif| = 4.44e-15  (escala 4.7)
+  coregister completo    OK   máx |dif| = 5.96e-08  (escala 0.54)
+
+19/19 comparaciones coinciden
