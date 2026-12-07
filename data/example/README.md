@@ -59,7 +59,7 @@ The images are the property of the author, who distributes them with the softwar
 
 # Conjunto de datos de ejemplo: vuelo de dron en Vale do Gaio (Alentejo, Portugal)
 
-Ortomosaicos de un vuelo de dron realizado en el proyecto H2020 WADI. El autor pilotó el vuelo, procesó las imágenes y generó los ortomosaicos con Pix4D. Se acompañan junto con el índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
+Ortomosaicos de un vuelo de dron realizado en el proyecto H2020 WADI. El autor pilotó el vuelo, procesó las imágenes y generó los ortomosaicos con Pix4D. Se acompañan del índice de agua obtenido con WadiLeaks v2.2 (MATLAB). Los usan [`examples/reproducir_ejemplo.py`](../../examples/reproducir_ejemplo.py), [`examples/proceso_automatico.py`](../../examples/proceso_automatico.py) y la prueba de regresión de `tests/`.
 
 ## Archivos
 
