@@ -78,7 +78,7 @@ wi = pipeline.step7_water_index(vi, tir, wet, dry)
 
 Los scripts completos están en [`examples/`](examples). La aplicación de escritorio está en desarrollo.
 
-**Datos de ejemplo.** [`data/example`](data/example) contiene los ortomosaicos NIR, rojo y térmico de un vuelo de dron de WADI sobre la zona de Vale do Gaio (Alentejo, Portugal; septiembre de 2019) y el índice de agua obtenido con WadiLeaks v2.2, para poder reproducir los resultados:
+**Datos de ejemplo.** [`data/example`](data/example) contiene los ortomosaicos NIR, rojo y térmico de un vuelo de dron de WADI sobre la zona de Vale do Gaio (Alentejo, Portugal; 11 de septiembre de 2019, a 100 m sobre el terreno) y el índice de agua obtenido con WadiLeaks v2.2, para poder reproducir los resultados:
 
 ```bash
 python examples/reproducir_ejemplo.py data/example salida
