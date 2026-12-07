@@ -28,7 +28,7 @@ The flight was carried out by the author with a UAV carrying two cameras:
 
 | Camera | Band used | Centre wavelength | Bandwidth (FWHM) | Notes |
 |---|---|---|---|---|
-| MicaSense RedEdge 3 | Red (file suffix `_3`) | 668 nm | 10 nm (663–673 nm) | 5-band multispectral camera; reflectance calibrated in Pix4D with a reference panel |
+| MicaSense RedEdge 3 | Red (file suffix `_3`) | 668 nm | 10 nm (663–673 nm) | 5-band multispectral camera (1280 × 960 px, 5.5 mm lens, firmware v2.0.5); reflectance calibrated in Pix4D with the [MicaSense Calibrated Reflectance Panel](https://support.micasense.com/hc/en-us/articles/115000765514-Use-of-Calibrated-Reflectance-Panels-For-MicaSense-Data) |
 | MicaSense RedEdge 3 | Near infrared (file suffix `_4`) | 840 nm | 40 nm (820–860 nm) | |
 | FLIR Vue Pro R 336 | Thermal infrared | — | 7.5–13.5 µm | Radiometric, 336 × 256 px, 6.8 mm lens, 45° field of view, 30 Hz |
 
@@ -37,8 +37,8 @@ The other RedEdge 3 bands (blue 475 nm, green 560 nm, red edge 717 nm) are not n
 ## Where and when
 
 - **Location** (from the georeference): image centre at 38.2585° N, 8.1066° W, about 11 km east-southeast of Torrão (Alcácer do Sal), Alentejo, Portugal; covered area ≈ 450 m × 260 m. The area belongs to the Vale do Gaio hydraulic circuit of the Alqueva irrigation system, operated by EDIA, one of the two WADI demonstration sites.
-- **Date:** **11 September 2019**, during the second WADI campaign in Portugal (confirmed by the author; the orthomosaics carry no acquisition date because Pix4D does not write it). The reservoir in the centre of the scene is the Barras reservoir (Vale do Gaio district) shown in Figures 19 and 20 of Krapez et al. (2022).
-- **Flight altitude:** 100 m above ground level, which gives the pixel sizes of the orthomosaics (7.4 cm multispectral, 13.4 cm thermal).
+- **Date and time:** **11 September 2019**, around 12:13 UTC (13:13 local time), during the second WADI campaign in Portugal. Confirmed by the author and by the metadata of the raw RedEdge images (e.g. `IMG_0027`: 2019-09-11 12:12:58, GPS time); the orthomosaics carry no acquisition date because Pix4D does not write it. The reservoir in the centre of the scene is the Barras reservoir (Vale do Gaio district) shown in Figures 19 and 20 of Krapez et al. (2022).
+- **Flight altitude:** 100 m above ground level (GPS altitude of the camera ≈ 279 m above sea level). At that height the native ground sampling distance is ≈ 6.9 cm for the RedEdge and ≈ 25 cm for the Vue Pro R 336 (17 µm pixels, 6.8 mm lens); the orthomosaics were exported by Pix4D at 7.4 cm and 13.4 cm.
 
 ## Processing used for the reference outputs
 
@@ -81,7 +81,7 @@ El vuelo lo realizó el autor con un dron que llevaba dos cámaras:
 
 | Cámara | Banda usada | Longitud de onda central | Ancho de banda (FWHM) | Notas |
 |---|---|---|---|---|
-| MicaSense RedEdge 3 | Rojo (sufijo de archivo `_3`) | 668 nm | 10 nm (663–673 nm) | Cámara multiespectral de 5 bandas; reflectancia calibrada en Pix4D con un panel de referencia |
+| MicaSense RedEdge 3 | Rojo (sufijo de archivo `_3`) | 668 nm | 10 nm (663–673 nm) | Cámara multiespectral de 5 bandas (1280 × 960 px, óptica de 5,5 mm, firmware v2.0.5); reflectancia calibrada en Pix4D con el [panel de reflectancia calibrada de MicaSense](https://support.micasense.com/hc/en-us/articles/115000765514-Use-of-Calibrated-Reflectance-Panels-For-MicaSense-Data) |
 | MicaSense RedEdge 3 | Infrarrojo cercano (sufijo de archivo `_4`) | 840 nm | 40 nm (820–860 nm) | |
 | FLIR Vue Pro R 336 | Infrarrojo térmico | — | 7,5–13,5 µm | Radiométrica, 336 × 256 px, óptica de 6,8 mm, campo de visión de 45°, 30 Hz |
 
@@ -90,8 +90,8 @@ Las demás bandas de la RedEdge 3 (azul 475 nm, verde 560 nm, borde rojo 717 nm)
 ## Dónde y cuándo
 
 - **Lugar** (según la georreferencia): centro de la imagen en 38,2585° N, 8,1066° O, unos 11 km al este-sureste de Torrão (Alcácer do Sal), Alentejo, Portugal; superficie cubierta ≈ 450 m × 260 m. La zona pertenece al circuito hidráulico de Vale do Gaio del sistema de regadío de Alqueva, gestionado por EDIA, uno de los dos emplazamientos de demostración de WADI.
-- **Fecha:** **11 de septiembre de 2019**, durante la segunda campaña de WADI en Portugal (confirmada por el autor; los ortomosaicos no guardan la fecha de adquisición porque Pix4D no la escribe). La balsa del centro de la escena es el embalse de Barras (distrito de Vale do Gaio) de las figuras 19 y 20 de Krapez et al. (2022).
-- **Altura de vuelo:** 100 m sobre el terreno, de la que resultan los tamaños de píxel de los ortomosaicos (7,4 cm el multiespectral y 13,4 cm el térmico).
+- **Fecha y hora:** **11 de septiembre de 2019**, hacia las 12:13 UTC (13:13 hora local), durante la segunda campaña de WADI en Portugal. Confirmado por el autor y por los metadatos de las imágenes originales de la RedEdge (p. ej. `IMG_0027`: 2019-09-11 12:12:58, hora GPS); los ortomosaicos no guardan la fecha porque Pix4D no la escribe. La balsa del centro de la escena es el embalse de Barras (distrito de Vale do Gaio) de las figuras 19 y 20 de Krapez et al. (2022).
+- **Altura de vuelo:** 100 m sobre el terreno (altitud GPS de la cámara ≈ 279 m sobre el nivel del mar). A esa altura el tamaño de píxel nativo en el terreno es ≈ 6,9 cm para la RedEdge y ≈ 25 cm para la Vue Pro R 336 (píxel de 17 µm, óptica de 6,8 mm); Pix4D exportó los ortomosaicos a 7,4 cm y 13,4 cm.
 
 ## Procesado de las salidas de referencia
 
