@@ -1,5 +1,5 @@
 <!--
-WadiLeaks - Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+WadiLeaks · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Manual de usuario / User manual

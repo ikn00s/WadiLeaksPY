@@ -1,5 +1,5 @@
 % Distributed as part of WadiLeaks v2.2,
-% Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>, GPL-3.0.
+% Author of WadiLeaks: Javier Sanchis Muñoz <javio@javio.org>, GPL-3.0.
 % Unmodified GeFolki file; original copyright notice follows.
 %
 %     « Copyright (c) 2016, Elise Koeniguer, Aurélien Plyer (Onera) » 

@@ -1,35 +1,18 @@
 # ----------------------------------------------------------------------------
 # WadiLeaks: water-leak detection with thermal and multispectral imagery
-#            (Temperature-Vegetation Index triangle/trapezoid method)
-#
-# Copyright (C) 2019-2026 Javier Sanchis Muñoz <javio@javio.org>
+# File:    wadileaks/gefolki.py - Python translation of GeFolki (optical-flow co-registration)
+# Author:  Javier Sanchis Muñoz <javio@javio.org>
+# Repo:    https://github.com/ikn00s/WadiLeaksPY
+# Based on: GeFolki, Copyright (C) 2016 Elise Koeniguer, Aurelien Plyer (ONERA),
+#           GPL-3.0-or-later. Cite: G. Brigot et al., IEEE JSTARS 9 (2016)
+#           2923-2939, doi:10.1109/JSTARS.2016.2578362
+# License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
 # SPDX-License-Identifier: GPL-3.0-or-later
-#
-# Python translation of GeFolki (Geoscience Extended Flow Optical Lucas-Kanade
-# Iterative). Original MATLAB algorithm Copyright (C) 2016 Elise Koeniguer,
-# Aurelien Plyer (ONERA), GPL-3.0-or-later. Please also cite:
-# G. Brigot, E. Colin-Koeniguer, A. Plyer, F. Janez, IEEE JSTARS 9 (2016)
-# 2923-2939, doi:10.1109/JSTARS.2016.2578362.
-#
-# This file is part of WadiLeaks. WadiLeaks is free software: you can
-# redistribute it and/or modify it under the terms of the GNU General Public
-# License as published by the Free Software Foundation, either version 3 of
-# the License, or (at your option) any later version, with the additional
-# terms under section 7 of the license set out in the NOTICE file
-# (preservation of author attribution and citation notice).
-#
-# WadiLeaks is distributed in the hope that it will be useful, but WITHOUT ANY
-# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
-# A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-# You should have received a copy of the GNU General Public License along with
-# WadiLeaks (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
-#
-# If you use WadiLeaks in scientific work, please cite it (see CITATION.cff).
 # ----------------------------------------------------------------------------
 """GeFolki: corregistro fino por flujo óptico (Brigot, Koeniguer, Plyer et al., ONERA).
 
-Traducción fiel de GeFolki.m, rank_filter.m y Gefolki_interpflow.m.
-Copyright (c) 2016, Elise Koeniguer, Aurélien Plyer (ONERA). GPLv3.
+Traducción fiel de GeFolki.m, rank_filter.m y Gefolki_interpflow.m del
+GeFolki original de ONERA (ver la cabecera).
 
 Notas de la traducción:
 * MATLAB indexa desde 1; aquí las coordenadas van desde 0. Las cuentas son
