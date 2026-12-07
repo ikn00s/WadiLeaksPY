@@ -1,22 +1,13 @@
-%************************************************************************** 
-%  This file is part of the WadiLeaks distribution.
-%  Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>
-% 
-%  This program is free software: you can redistribute it and/or modify  
-%  it under the terms of the GNU General Public License as published by  
-%  the Free Software Foundation, version 3.
-% 
-%  This program is distributed in the hope that it will be useful, but 
-%  WITHOUT ANY WARRANTY; without even the implied warranty of 
-%  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
-%  General Public License for more details.
-% 
-%  You should have received a copy of the GNU General Public License 
-%  along with this program. If not, see <http://www.gnu.org/licenses/>.
-%**************************************************************************
-
+% ---------------------------------------------------------------------------
+% WadiLeaks v2.3 (MATLAB): water-leak detection with thermal and multispectral imagery
+% File:    coregister.m - Automatic co-registration with GeFolki (step 3)
+% Author:  Javier Sanchis Muñoz <javio@javio.org>
+% Repo:    https://github.com/ikn00s/WadiLeaksPY (legacy/matlab-v2.3)
+% License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
+% SPDX-License-Identifier: GPL-3.0-or-later
+% ---------------------------------------------------------------------------
 function coregister(master_filepath, target_filepath, outputFilename)
-addpath('./GeFolki');
+addpath(fullfile(fileparts(mfilename('fullpath')), 'GeFolki'));
 
 tstart = tic;
 %% -------- Open all data     ---------------------------------------------

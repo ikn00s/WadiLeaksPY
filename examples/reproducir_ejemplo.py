@@ -9,7 +9,7 @@
 """Reproduce con WadiLeaks (Python) el WI y el WI_DR del ejemplo hecho en MATLAB.
 
 Uso:
-    python examples/reproducir_ejemplo.py <carpeta_con_NIR_RED_TIR_WI_WI_DR> <carpeta_salida>
+    python examples/reproducir_ejemplo.py data/example <carpeta_salida>
 
 Los parámetros de abajo NO venían con las imágenes: se dedujeron de las salidas
 de MATLAB (ver README, "Validación con datos reales"):

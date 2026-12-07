@@ -1,35 +1,22 @@
-%************************************************************************** 
-%  This file is part of the WadiLeaks distribution.
-%  Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>
-% 
-%  This program is free software: you can redistribute it and/or modify  
-%  it under the terms of the GNU General Public License as published by  
-%  the Free Software Foundation, version 3.
-% 
-%  This program is distributed in the hope that it will be useful, but 
-%  WITHOUT ANY WARRANTY; without even the implied warranty of 
-%  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
-%  General Public License for more details.
-% 
-%  You should have received a copy of the GNU General Public License 
-%  along with this program. If not, see <http://www.gnu.org/licenses/>.
-%**************************************************************************
-
+% ---------------------------------------------------------------------------
+% WadiLeaks v2.3 (MATLAB): water-leak detection with thermal and multispectral imagery
+% File:    wirange.m - Water index segmentation by VI and WI ranges (step 8)
+% Author:  Javier Sanchis Muñoz <javio@javio.org>
+% Repo:    https://github.com/ikn00s/WadiLeaksPY (legacy/matlab-v2.3)
+% License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
+% SPDX-License-Identifier: GPL-3.0-or-later
+% ---------------------------------------------------------------------------
 function wirange(VIFilepath, WIFilepath,  outputFilename, viMin, viMax, wiMin, wiMax, imSave)
 tstart = tic;
 
 iVI=imread(VIFilepath);
 iWI=imread(WIFilepath);
 
-maskVI = iVI;
-maskVI(iVI>str2double(viMin) | iVI<str2double(viMax)) = 1;
-maskVI(iVI<str2double(viMin) | iVI>str2double(viMax)) = 0;
+maskVI = single(iVI >= str2double(viMin) & iVI <= str2double(viMax));
 
 %figure, imshow(maskVI), title('maskVI');
 
-maskWI = iWI;
-maskWI(iWI>str2double(wiMin) | iWI<str2double(wiMax)) = 1;
-maskWI(iWI<str2double(wiMin) | iWI>str2double(wiMax)) = 0;
+maskWI = single(iWI >= str2double(wiMin) & iWI <= str2double(wiMax));
 %figure, imshow(maskWI), title('maskWI');
 
 mask = (maskWI .* maskVI);
@@ -72,7 +59,7 @@ if strcmp(imSave, 'True')
     
 
     imWIOverlay = getimage(h);
-    imwrite(imWIOverlay, 'WI-rl.tif');
+    imwrite(imWIOverlay, fullfile(fileparts(outputFilename), 'WI-rl.tif'));
     
 end
 

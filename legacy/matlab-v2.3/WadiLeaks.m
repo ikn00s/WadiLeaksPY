@@ -1,20 +1,11 @@
-%************************************************************************** 
-%  This file is part of the WadiLeaks distribution.
-%  Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>
-% 
-%  This program is free software: you can redistribute it and/or modify  
-%  it under the terms of the GNU General Public License as published by  
-%  the Free Software Foundation, version 3.
-% 
-%  This program is distributed in the hope that it will be useful, but 
-%  WITHOUT ANY WARRANTY; without even the implied warranty of 
-%  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
-%  General Public License for more details.
-% 
-%  You should have received a copy of the GNU General Public License 
-%  along with this program. If not, see <http://www.gnu.org/licenses/>.
-%**************************************************************************
-
+% ---------------------------------------------------------------------------
+% WadiLeaks v2.3 (MATLAB): water-leak detection with thermal and multispectral imagery
+% File:    WadiLeaks.m - Graphical user interface (GUIDE) and callbacks
+% Author:  Javier Sanchis Muñoz <javio@javio.org>
+% Repo:    https://github.com/ikn00s/WadiLeaksPY (legacy/matlab-v2.3)
+% License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
+% SPDX-License-Identifier: GPL-3.0-or-later
+% ---------------------------------------------------------------------------
 function varargout = WadiLeaks(varargin)
 % WADILEAKS MATLAB code for WadiLeaks.fig
 %      WADILEAKS, by itself, creates a new WADILEAKS or raises the existing
@@ -142,6 +133,7 @@ function pb_manualreg_fixed_select_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 manualreg_fixed_file_path = strcat(path, file);
 set(handles.ed_manualreg_fixed_path, 'String', manualreg_fixed_file_path);
 
@@ -246,6 +238,7 @@ function pb_manualreg_moving_select_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 manualreg_moving_file_path = strcat(path, file);
 set(handles.ed_manualreg_moving_path, 'String', manualreg_moving_file_path);
 
@@ -308,6 +301,7 @@ function pb_select_DR_target_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 DR_file_path = strcat(path, file);
 set(handles.ed_DR_target_path, 'String', DR_file_path);
 
@@ -403,6 +397,7 @@ function pb_select_B1_ortho_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 B1_file_path = strcat(path, file);
 set(handles.ed_B1_ortho_path, 'String', B1_file_path);
 
@@ -436,6 +431,7 @@ function pb_select_B2_ortho_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 B2_file_path = strcat(path, file);
 set(handles.ed_B2_ortho_path, 'String', B2_file_path);
 
@@ -469,6 +465,7 @@ function pb_select_B3_ortho_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 B3_file_path = strcat(path, file);
 set(handles.ed_B3_ortho_path, 'String', B3_file_path);
 
@@ -508,7 +505,7 @@ function pb_show_w_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 VIFilepath = get(handles.ed_scatterplot_VI_path, 'string');
-WIFilepath = './WI.tif';
+WIFilepath = fullfile(fileparts(VIFilepath), 'WI.tif');
 outputFilename = get(handles.ed_rangeWI_ouputfilename, 'string');
 viMin = get(handles.ed_rangeWI_minVI, 'string');
 viMax = get(handles.ed_rangeWI_maxVI, 'string');
@@ -627,6 +624,7 @@ function pb_select_moving_image_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 coreg_moving_file_path = strcat(path, file);
 set(handles.ed_coreg_moving_path, 'String', coreg_moving_file_path);
 
@@ -669,6 +667,7 @@ function pb_select_fixed_image_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 coreg_fixed_file_path = strcat(path, file);
 set(handles.ed_coreg_fixed_path, 'String', coreg_fixed_file_path);
 
@@ -894,6 +893,7 @@ function pb_scatterplot_select_TIR_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 TIR_file_path = strcat(path, file);
 set(handles.ed_scatterplot_normTIR_path, 'String', TIR_file_path);
 
@@ -927,6 +927,7 @@ function pb_scatterplot_select_VI_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 VI_file_path = strcat(path, file);
 set(handles.ed_scatterplot_VI_path, 'String', VI_file_path);
 
@@ -1011,7 +1012,7 @@ function pb_rangeWI_saveWI_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 VIFilepath = get(handles.ed_scatterplot_VI_path, 'string');
-WIFilepath = 'WI.tif';
+WIFilepath = fullfile(fileparts(VIFilepath), 'WI.tif');
 outputFilename = get(handles.ed_rangeWI_ouputfilename, 'string');
 viMin = get(handles.ed_rangeWI_minVI, 'string');
 viMax = get(handles.ed_rangeWI_maxVI, 'string');
@@ -1170,6 +1171,7 @@ function pb_select_B4_ortho_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 B4_file_path = strcat(path, file);
 set(handles.ed_B4_ortho_path, 'String', B4_file_path);
 
@@ -1180,13 +1182,14 @@ function pb_histogram_process_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 hist_file_path = strcat(path, file);
 set(handles.ed_histogram_image_path, 'String', hist_file_path);
 
 iHist=imread(hist_file_path);
 %iHist(iHist<-3 | iHist>3) = NaN;
-imMin=min(iHist(:))
-imMax=max(iHist(:))
+imMin=min(iHist(:));
+imMax=max(iHist(:));
 figure, histogram(iHist), title('Image Histogram'), xlabel('Pixel value'),ylabel('Number of pixels');
 
 % --- Executes on button press in pb_show_image.
@@ -1195,6 +1198,7 @@ function pb_show_image_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 image_file_path = strcat(path, file);
 set(handles.ed_histogram_image_path, 'String', image_file_path);
 im=imread(image_file_path);
@@ -1230,7 +1234,8 @@ function pb_show_WI_Callback(hObject, eventdata, handles)
 % hObject    handle to pb_show_WI (see GCBO)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
-iWI=imread('./WI.tif');
+VIFilepath = get(handles.ed_scatterplot_VI_path, 'string');
+iWI=imread(fullfile(fileparts(VIFilepath), 'WI.tif'));
 figure, imshow(iWI), title('Water Index');
 
 
@@ -1573,6 +1578,7 @@ function pb_select_Norm_target_Callback(hObject, eventdata, handles)
 % eventdata  reserved - to be defined in a future version of MATLAB
 % handles    structure with handles and user data (see GUIDATA)
 [file,path] = uigetfile({'*.tif'; '*.tiff'; '*.jpg'; '*.jpeg'; '*.png'; '*.bmp'; '*.*'});
+if isequal(file, 0), return; end
 Norm_file_path = strcat(path, file);
 set(handles.ed_Norm_target_path, 'String', Norm_file_path);
 

@@ -1,11 +1,11 @@
-# WadiLeaks · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
+# WadiLeaksPY · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
 # SPDX-License-Identifier: GPL-3.0-or-later
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wadileaks"
+name = "wadileakspy"
 dynamic = ["version"]
 description = "Water-leak detection with thermal and multispectral imagery (T-VI triangle/trapezoid method)"
 readme = "README.md"

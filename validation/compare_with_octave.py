@@ -6,11 +6,11 @@
 # License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
 # SPDX-License-Identifier: GPL-3.0-or-later
 # ----------------------------------------------------------------------------
-"""Ejecuta el código MATLAB original (en Octave) y la versión Python con los
+"""Ejecuta el código MATLAB de WadiLeaks v2.3 (en Octave) y la versión Python con los
 mismos datos sintéticos, y compara los resultados píxel a píxel.
 
 Uso:
-    python validation/compare_with_octave.py "<carpeta Wadileaks v2.2>" <carpeta_trabajo>
+    python validation/compare_with_octave.py legacy/matlab-v2.3 <carpeta_trabajo>
 
 Requiere Octave con el paquete image. Las funciones que Octave no tiene o que
 dependen de la interfaz gráfica se sustituyen por las de validation/octave_stubs.
@@ -104,10 +104,10 @@ tnormalize([w 'tir.tif'], [w 'oct_norm_14.tif'], '0', '1', 3);
 names = {{'NDVI','OSAVI','MCARI','TCARI','MCARI-OSAVI','TCARI-OSAVI'}};
 for k = 1:numel(names)
   vicalculate([w 'b1.tif'], [w 'b2.tif'], [w 'b3.tif'], [w 'b4.tif'], names{{k}});
-  movefile([names{{k}} '.tif'], [w 'oct_vi_' names{{k}} '.tif']);
+  movefile([w names{{k}} '.tif'], [w 'oct_vi_' names{{k}} '.tif']);
 end
 wicalculate([w 'vi.tif'], [w 'tirn.tif'], [0.2 0.9], [0.45 0.1], [0.55 0.95], [0.95 0.15]);
-movefile('WI.tif', [w 'oct_wi.tif']);
+movefile([w 'WI.tif'], [w 'oct_wi.tif']);
 wirange([w 'vi.tif'], [w 'oct_wi.tif'], [w 'oct_wirange.tif'], '0.3', '0.7', '0.2', '0.8', 'True');
 S.I = imresize(single(load([w 'target.tif'], '-mat').I), [97 131]); save('-mat7-binary', [w 'oct_imresize_down.tif'], '-struct', 'S');
 S.I = imresize(single(load([w 'target.tif'], '-mat').I), [301 333]); save('-mat7-binary', [w 'oct_imresize_up.tif'], '-struct', 'S');
@@ -145,8 +145,8 @@ def main(code_dir, work):
     if os.path.exists(code_copy):
         shutil.rmtree(code_copy)
     shutil.copytree(code_dir, code_copy)
-    # bgdchange.m hace strcat('Value ', <número>, ...) solo para un mensaje y,
-    # con NaN, Octave aborta antes de guardar. Se comenta esa línea en la copia.
+    # Solo afecta a v2.2: bgdchange.m hacía strcat('Value ', <número>, ...) y,
+    # con NaN, Octave abortaba antes de guardar (corregido en v2.3).
     bg = os.path.join(code_copy, "bgdchange.m")
     with open(bg, encoding="latin-1") as fh:
         src = fh.read()

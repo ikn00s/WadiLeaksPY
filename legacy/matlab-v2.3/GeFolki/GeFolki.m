@@ -1,4 +1,4 @@
-% Distributed as part of WadiLeaks v2.2,
+% Distributed as part of WadiLeaks v2.3,
 % Author of WadiLeaks: Javier Sanchis Muñoz <javio@javio.org>, GPL-3.0.
 % Unmodified GeFolki file; original copyright notice follows.
 %

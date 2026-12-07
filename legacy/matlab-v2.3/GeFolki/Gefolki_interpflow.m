@@ -1,4 +1,4 @@
-% Distributed as part of WadiLeaks v2.2,
+% Distributed as part of WadiLeaks v2.3,
 % Author of WadiLeaks: Javier Sanchis Muñoz <javio@javio.org>, GPL-3.0.
 % Unmodified GeFolki file; original copyright notice follows.
 %
@@ -36,52 +36,22 @@
 %     le cas, consultez % <http://www.gnu.org/licenses/gpl.txt
 
 
-function res = rank(I, rad)
+function I2 = Gefolki_interpflow(Im,Is,C)
 
-if(rad > 0)
-    order = 1;
-else
-    order = -1;
-end
-rad = abs(rad);
+% I2 = Gefolki_interpflow(Im,Is,C)
+% Input:    Im : Master Image       dimx x dimy
+%           Is : Slave Image        dimx x dimy
+%           C  : Flow Matrix        dimx x dimy x 3
 
-res = zeros(size(I));
-[nrow ncol] = size(I);
-for i = 1:rad
-  for j = 0:rad
-    tmp = [[I(i+1:end,j+1:end) zeros(nrow-i,j)]; zeros(i,ncol)];
-    if order == 1
-        idx = (tmp > I);
-    else
-	idx = (tmp < I);
-    end
-    res(idx) = res(idx) + 1;
-    tmp = [zeros(i,ncol);[zeros(nrow-i,j) I(1:end-i,1:end-j)]];
-    if order == 1
-        idx = (tmp > I);
-    else
-	idx = (tmp < I);
-    end
-    res(idx) = res(idx) + 1;
-  end
-end
-for i = 0:rad
-  for j = 1:rad
-    tmp = [zeros(i,ncol);[I(1:end-i,1+j:end) zeros(nrow-i,j)]];
-    if order == 1
-        idx = (tmp > I);
-    else
-	idx = (tmp < I);
-    end
-    res(idx) = res(idx) + 1;
-    tmp = [[zeros(nrow-i,j) I(i+1:end,1:end-j)]; zeros(i,ncol)];
-    if order == 1
-        idx = (tmp > I);
-    else
-	idx = (tmp < I);
-    end
-    res(idx) = res(idx) + 1;
-  end
+
+if nargin<3
+    Warning('Not enough Input in interpflow')
 end
 
-
+[dimx,dimy]=size(Is);
+[y,x]=meshgrid((1:dimy),(1:dimx));
+data1=C(:,:,1);
+data2=C(:,:,2);
+   
+I2=(interp2(x',y',Is',x'+data2',y'+data1','bilinear'))';
+I2(isnan(I2))=0;    

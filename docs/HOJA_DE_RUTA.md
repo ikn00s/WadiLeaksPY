@@ -1,15 +1,15 @@
 <!--
-WadiLeaks · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
+WadiLeaksPY · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Hoja de ruta de WadiLeaks 3
+# Hoja de ruta de WadiLeaksPY
 
-Estado: **3.0.0.dev0** (diciembre de 2026). Núcleo de cálculo en Python
-validado frente a la versión MATLAB 2.2; sin interfaz gráfica todavía.
+Estado: **v1.0** (diciembre de 2026). Núcleo de cálculo en Python validado
+frente a la versión MATLAB (v2.2/v2.3); sin interfaz gráfica todavía.
 
 ## 1. Hecho
 
-- Port completo de los 8 pasos de v2.2, validado frente al código MATLAB
+- Port completo de los 8 pasos de WadiLeaks v2.2, validado frente al código MATLAB
   ejecutado en GNU Octave (19/19 comparaciones) y frente a un vuelo real
   (99,8 % de píxeles con |dif WI| < 0,001).
 - Salidas GeoTIFF con georreferencia, rutas multiplataforma, errores claros.

@@ -1,25 +1,16 @@
-%************************************************************************** 
-%  This file is part of the WadiLeaks distribution.
-%  Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>
-% 
-%  This program is free software: you can redistribute it and/or modify  
-%  it under the terms of the GNU General Public License as published by  
-%  the Free Software Foundation, version 3.
-% 
-%  This program is distributed in the hope that it will be useful, but 
-%  WITHOUT ANY WARRANTY; without even the implied warranty of 
-%  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
-%  General Public License for more details.
-% 
-%  You should have received a copy of the GNU General Public License 
-%  along with this program. If not, see <http://www.gnu.org/licenses/>.
-%**************************************************************************
-
+% ---------------------------------------------------------------------------
+% WadiLeaks v2.3 (MATLAB): water-leak detection with thermal and multispectral imagery
+% File:    wicalculate.m - Water index (step 7)
+% Author:  Javier Sanchis Muñoz <javio@javio.org>
+% Repo:    https://github.com/ikn00s/WadiLeaksPY (legacy/matlab-v2.3)
+% License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
+% SPDX-License-Identifier: GPL-3.0-or-later
+% ---------------------------------------------------------------------------
 function wicalculate(VIFilepath, TIRFilepath, wet1, wet2, dry1, dry2)
 tstart = tic;
 
-iVI=imread(VIFilepath);
-iTIR=imread(TIRFilepath);
+iVI=single(imread(VIFilepath));
+iTIR=single(imread(TIRFilepath));
 
 % Calculation of the wet edge equation (aWet, bWet)
 wetX1 = wet1(1);
@@ -84,7 +75,7 @@ WI = (Tdry - iTIR)./ (Tdry - Twet);
 %WI(WI<0) = NaN;
 %WI(WI>1) = NaN;
 
-outputFilename = 'WI.tif';
+outputFilename = fullfile(fileparts(VIFilepath), 'WI.tif');
 t = Tiff(outputFilename,'w');
 tagstruct.ImageLength = size(WI,1);                     % La imagen está en WI. Aquí especifico el número de filas.
 tagstruct.ImageWidth = size(WI,2);                      % Número de columnas de la imagen.
@@ -98,7 +89,7 @@ tagstruct.PlanarConfiguration = Tiff.PlanarConfiguration.Chunky;
 setTag(t,tagstruct);
 write(t,WI);
 close(t);
-disp('WI image saved.')
+disp(['WI image saved: ' outputFilename])
 elapsedTime = toc(tstart);
 disp(strcat('Elapsed time: ', num2str(elapsedTime)));
 

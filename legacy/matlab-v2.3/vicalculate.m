@@ -1,37 +1,28 @@
-%************************************************************************** 
-%  This file is part of the WadiLeaks distribution.
-%  Copyright (c) 2019 Javier Sanchis Muñoz <javio@javio.org>
-% 
-%  This program is free software: you can redistribute it and/or modify  
-%  it under the terms of the GNU General Public License as published by  
-%  the Free Software Foundation, version 3.
-% 
-%  This program is distributed in the hope that it will be useful, but 
-%  WITHOUT ANY WARRANTY; without even the implied warranty of 
-%  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
-%  General Public License for more details.
-% 
-%  You should have received a copy of the GNU General Public License 
-%  along with this program. If not, see <http://www.gnu.org/licenses/>.
-%**************************************************************************
-
+% ---------------------------------------------------------------------------
+% WadiLeaks v2.3 (MATLAB): water-leak detection with thermal and multispectral imagery
+% File:    vicalculate.m - Vegetation indices (step 4)
+% Author:  Javier Sanchis Muñoz <javio@javio.org>
+% Repo:    https://github.com/ikn00s/WadiLeaksPY (legacy/matlab-v2.3)
+% License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
+% SPDX-License-Identifier: GPL-3.0-or-later
+% ---------------------------------------------------------------------------
 function vicalculate(B1_filepath, B2_filepath, B3_filepath, B4_filepath, viName)
 tstart = tic;
 
 if(~strcmp(B1_filepath, '-1'))
-    iB1=imread(B1_filepath);
+    iB1=single(imread(B1_filepath));
 end
 
 if(~strcmp(B2_filepath, '-1'))
-    iB2=imread(B2_filepath);
+    iB2=single(imread(B2_filepath));
 end
 
 if(~strcmp(B3_filepath, '-1'))
-    iB3=imread(B3_filepath);
+    iB3=single(imread(B3_filepath));
 end
 
 if(~strcmp(B4_filepath, '-1'))
-    iB4=imread(B4_filepath);
+    iB4=single(imread(B4_filepath));
 end
 disp('Images read.')
 
@@ -83,7 +74,9 @@ switch viName
 end
 
 
-t = Tiff(strcat(viName, '.tif'),'w');
+outFolder = fileparts(B3_filepath);
+outFilename = fullfile(outFolder, [viName '.tif']);
+t = Tiff(outFilename,'w');
 tagstruct.ImageLength = size(outVI,1);
 tagstruct.ImageWidth = size(outVI,2);
 tagstruct.Photometric = Tiff.Photometric.MinIsBlack;
@@ -97,7 +90,7 @@ tagstruct.PlanarConfiguration = Tiff.PlanarConfiguration.Chunky;
 setTag(t,tagstruct);
 write(t,outVI);
 close(t);
-disp('Ouput image saved.')
+disp(['Output image saved: ' outFilename])
 elapsedTime = toc(tstart);
 disp(strcat('Elapsed time: ', num2str(elapsedTime)));
 

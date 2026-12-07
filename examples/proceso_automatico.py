@@ -9,7 +9,7 @@
 """Proceso completamente automático (sin puntos de control ni bordes manuales).
 
 Uso:
-    python examples/proceso_automatico.py <carpeta_con_NIR_RED_TIR> <carpeta_salida> [WI_referencia.tif]
+    python examples/proceso_automatico.py data/example <carpeta_salida> [data/example/WI.tif]
 
 1. Normaliza NIR, RED y TIR (máx-mín).
 2. Registra NIR y RED sobre la TIR: georreferencia + GeFolki + afín robusta.

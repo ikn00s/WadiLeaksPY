@@ -6,14 +6,14 @@
 # License: GPL-3.0-or-later with additional terms (see LICENSE and NOTICE)
 # SPDX-License-Identifier: GPL-3.0-or-later
 # ----------------------------------------------------------------------------
-"""WadiLeaks 3: detección de humedad/fugas de agua con imágenes térmicas y
+"""WadiLeaksPY: detección de humedad/fugas de agua con imágenes térmicas y
 multiespectrales mediante el método del triángulo/trapecio T-VI.
 
-Nueva versión en Python del WadiLeaks v2.2 para MATLAB, ambos de
+Nueva versión en Python de WadiLeaks (v2.2/v2.3 en MATLAB), ambos de
 Javier Sanchis Muñoz <javio@javio.org>. Incluye una traducción de GeFolki
 (c) 2016 ONERA. Licencia: GPL-3.0-or-later con términos adicionales (NOTICE).
 """
-__version__ = "3.0.0.dev0"
+__version__ = "1.0.0"
 
 from .gefolki import GeFolkiParams, apply_flow, gefolki  # noqa: F401
 from .indices import VEGETATION_INDICES, vegetation_index  # noqa: F401

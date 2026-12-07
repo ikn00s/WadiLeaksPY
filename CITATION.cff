@@ -1,22 +1,23 @@
-# WadiLeaks · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
+# WadiLeaksPY · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
 # SPDX-License-Identifier: GPL-3.0-or-later
 cff-version: 1.2.0
 message: >-
-  If you use WadiLeaks or results obtained with it, please cite both the
+  If you use WadiLeaksPY or results obtained with it, please cite both the
   software and the article listed under preferred-citation.
 type: software
-title: "WadiLeaks: water-leak detection with thermal and multispectral imagery (T-VI triangle/trapezoid method)"
+title: "WadiLeaksPY: water-leak detection with thermal and multispectral imagery (T-VI triangle/trapezoid method)"
 abstract: >-
-  WadiLeaks maps a water index (WI) from co-registered thermal infrared and
+  WadiLeaksPY maps a water index (WI) from co-registered thermal infrared and
   red/near-infrared imagery using the Temperature-Vegetation Index
   (triangle/trapezoid) method, to reveal high-moisture areas related to
-  water leaks. Version 3 is a new implementation in Python of the original
-  MATLAB software (v2.2) developed within the H2020 WADI project.
+  water leaks. WadiLeaksPY is a new implementation in Python of the MATLAB
+  software WadiLeaks (v2.2), developed within the H2020 WADI project.
 authors:
   - family-names: "Sanchis Muñoz"
     given-names: "Javier"
     email: "javio@javio.org"
-version: "3.0.0.dev0"
+version: "1.0.0"
+date-released: "2026-12-07"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ikn00s/WadiLeaksPY"
 keywords:

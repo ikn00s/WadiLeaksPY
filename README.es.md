@@ -1,10 +1,10 @@
-# WadiLeaks: detección de fugas de agua con imágenes térmicas y multiespectrales
+# WadiLeaksPY: detección de fugas de agua con imágenes térmicas y multiespectrales
 
 🇬🇧 [English version](README.md)
 
-**WadiLeaks** calcula un **índice de agua (WI)** a partir de imágenes térmicas e imágenes del rojo y del infrarrojo cercano corregistradas, mediante el **método del índice temperatura–vegetación** (T-VI, también llamado método del triángulo o del trapecio), para revelar zonas de alta humedad que pueden deberse a fugas en conducciones de transporte de agua y en canales.
+**WadiLeaksPY** calcula un **índice de agua (WI)** a partir de imágenes térmicas e imágenes del rojo y del infrarrojo cercano corregistradas, mediante el **método del índice temperatura–vegetación** (T-VI, también llamado método del triángulo o del trapecio), para revelar zonas de alta humedad que pueden deberse a fugas en conducciones de transporte de agua y en canales.
 
-**Es una nueva versión, escrita en Python, de WadiLeaks 2.2**, el software en MATLAB que escribí en 2019 en el proyecto europeo H2020 WADI (*Water-tightness Airborne Detection Implementation*, acuerdo de subvención n.º 689239) para procesar las imágenes tomadas desde un avión tripulado y un dron. WadiLeaks 2.2 generó los mapas de índice de agua de las campañas de WADI en Francia y Portugal (2017–2019) publicados en *Sensors* (2022) y en IGARSS 2019 y 2020. El código MATLAB original se conserva en [`legacy/matlab-v2.2`](legacy/matlab-v2.2).
+**WadiLeaksPY v1.0 es una nueva versión, escrita en Python, de WadiLeaks**, el software en MATLAB que escribí en 2019 en el proyecto europeo H2020 WADI (*Water-tightness Airborne Detection Implementation*, acuerdo de subvención n.º 689239) para procesar las imágenes tomadas desde un avión tripulado y un dron. WadiLeaks 2.2 generó los mapas de índice de agua de las campañas de WADI en Francia y Portugal (2017–2019) publicados en *Sensors* (2022) y en IGARSS 2019 y 2020. El código MATLAB se conserva en [`legacy/matlab-v2.3`](legacy/matlab-v2.3), actualizado a la v2.3 con las correcciones de los fallos encontrados durante la migración.
 
 Cómo funciona el método, en resumen: una fuga aumenta la humedad del suelo a su alrededor, y la evaporación y la transpiración bajan la temperatura superficial. La temperatura sola es ambigua, porque la vegetación y el suelo desnudo responden de forma distinta, así que cada píxel se sitúa en el diagrama de dispersión de la temperatura normalizada frente a un índice de vegetación. Entre el **borde seco** (límite caliente) y el **borde húmedo** (límite frío), cada píxel recibe
 
@@ -14,7 +14,7 @@ donde T<sub>seco</sub> y T<sub>húmedo</sub> se leen sobre los bordes al nivel d
 
 ![Diagrama T-VI con bordes manuales y automáticos](docs/img/tvi_edges.png)
 
-Respecto a la versión 2.2, la versión 3:
+Respecto a WadiLeaks 2.2, WadiLeaksPY:
 
 - **conserva la georreferencia** de todas las salidas (GeoTIFF), de modo que los resultados se abren alineados en QGIS o ArcGIS;
 - ajusta los **bordes húmedo y seco automáticamente**: la optimización de Krapez, Sanchis Muñoz et al. (2022, ec. 13) se resuelve de forma exacta como una regresión cuantílica lineal, y una variante por tramos de VI (por defecto) reproduce de cerca los bordes trazados a mano;
@@ -45,8 +45,9 @@ wadileaks/  io.py              Lectura y escritura de imágenes conservando la g
 tests/      Pruebas unitarias y de integración
 validation/ Comparación con el código MATLAB v2.2 ejecutado en GNU Octave
 examples/   Reproducción de un vuelo de la v2.2 y cadena totalmente automática
+data/       Datos de ejemplo: vuelo de dron con las salidas de referencia de la v2.2
 docs/       Informe del experimento, hoja de ruta, figuras y (pronto) el manual
-legacy/     WadiLeaks 2.2 (MATLAB, 2019)
+legacy/     WadiLeaks v2.3 (MATLAB)
 ```
 
 Los identificadores y comentarios del código están en inglés y castellano; la documentación se escribe primero en castellano y después en inglés.
@@ -75,18 +76,25 @@ wet, dry = pipeline.step5_auto_edges(vi, tir)
 wi = pipeline.step7_water_index(vi, tir, wet, dry)
 ```
 
-Los scripts completos están en [`examples/`](examples). La aplicación de escritorio está en desarrollo. El repositorio no incluye datos de vuelo.
+Los scripts completos están en [`examples/`](examples). La aplicación de escritorio está en desarrollo.
+
+**Datos de ejemplo.** [`data/example`](data/example) contiene los ortomosaicos NIR, rojo y térmico de un vuelo de dron de WADI sobre la zona de Vale do Gaio (Alentejo, Portugal; muy probablemente del 11 de septiembre de 2019) y el índice de agua obtenido con WadiLeaks v2.2, para poder reproducir los resultados:
+
+```bash
+python examples/reproducir_ejemplo.py data/example salida
+python examples/proceso_automatico.py data/example salida data/example/WI.tif
+```
 
 ## Validación
 
 | Prueba | Resultado |
 |---|---|
-| Frente al código MATLAB v2.2, ejecutado sin modificar en GNU Octave (datos sintéticos) | 19/19 comparaciones coinciden: idénticas en los pasos 1, 2, 4, 7, 8 y el remuestreo; < 1e-7 en GeFolki y el corregistro completo |
-| Frente a un vuelo de dron real procesado con la v2.2 (NIR, rojo, TIR; 3037 × 1779 píxeles térmicos) | 99,8 % de los píxeles con \|ΔWI\| < 0,001 |
+| Frente al código MATLAB (v2.2 y v2.3), ejecutado en GNU Octave (datos sintéticos) | 19/19 comparaciones coinciden: idénticas en los pasos 1, 2, 4, 7, 8 y el remuestreo; < 1e-7 en GeFolki y el corregistro completo |
+| Frente al vuelo de dron de ejemplo procesado con la v2.2 (NIR, rojo, TIR; 3037 × 1779 píxeles térmicos) | 99,8 % de los píxeles con \|ΔWI\| < 0,001 |
 | Corregistro automático frente al registro manual de ese vuelo | error mediano de 2,4 px (32 cm), frente a 22 px con la georreferencia sola |
 | Cadena totalmente automática frente al WI manual de ese vuelo | r = 0,986, 34 s |
 
-![WI de MATLAB v2.2 y de WadiLeaks 3](docs/img/validacion_WI_matlab_python.png)
+![WI de WadiLeaks v2.2 (MATLAB) y de WadiLeaksPY](docs/img/validacion_WI_matlab_python.png)
 
 Pendiente: validar `adapthisteq` e `imresize` frente al propio MATLAB (Octave no los incluye) y con más vuelos.
 
@@ -111,11 +119,11 @@ Referencias del método: I. Sandholt, K. Rasmussen, J. Andersen, *Remote Sens. E
 
 ## Contexto
 
-WadiLeaks nació en el proyecto H2020 WADI, en el que fui responsable del paquete de trabajo de los sistemas de teledetección aerotransportados y en dron. La versión MATLAB procesaba los ortomosaicos generados por Pix4D a partir de las cámaras multiespectrales y térmicas embarcadas en el avión y en el dron. La versión 3 la reescribe en Python como primer paso hacia una aplicación de escritorio más eficaz, con el objetivo de automatizar al máximo el procesado, extenderlo a los satélites de observación de la Tierra y, más adelante, implementar el núcleo en C++.
+WadiLeaks nació en el proyecto H2020 WADI, en el que fui responsable del paquete de trabajo de los sistemas de teledetección aerotransportados y en dron. La versión MATLAB procesaba los ortomosaicos generados por Pix4D a partir de las cámaras multiespectrales y térmicas embarcadas en el avión y en el dron. WadiLeaksPY lo reescribe en Python como primer paso hacia una aplicación de escritorio más eficaz, con el objetivo de automatizar al máximo el procesado, extenderlo a los satélites de observación de la Tierra y, más adelante, implementar el núcleo en C++.
 
 ## Autoría y origen del material
 
-WadiLeaks 2.2 y WadiLeaks 3 son obra del autor. El algoritmo de corregistro GeFolki es obra de ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` es una traducción de su código MATLAB, cuyos archivos originales se conservan sin modificar en `legacy/matlab-v2.2/GeFolki`. Las publicaciones citadas son trabajo conjunto del consorcio WADI.
+WadiLeaks (MATLAB) y WadiLeaksPY son obra del autor. El algoritmo de corregistro GeFolki es obra de ONERA (E. Koeniguer, A. Plyer); `wadileaks/gefolki.py` es una traducción de su código MATLAB, cuyos archivos originales se conservan sin modificar en `legacy/matlab-v2.3/GeFolki`. Las publicaciones citadas y los datos del vuelo de ejemplo son trabajo conjunto del consorcio WADI.
 
 ## Uso de inteligencia artificial
 
@@ -127,15 +135,15 @@ Se ha utilizado un asistente de IA (Claude, de Anthropic) para traducir el códi
 
 | Componente | Origen | Licencia |
 |---|---|---|
-| WadiLeaks 3 (código Python, pruebas, validación, ejemplos, documentación) | Este proyecto | GPL-3.0-or-later con términos adicionales ([LICENSE](LICENSE), [NOTICE](NOTICE)) |
-| WadiLeaks 2.2 (MATLAB) | Este proyecto, `legacy/matlab-v2.2` | GPL-3.0 |
+| WadiLeaksPY (código Python, pruebas, validación, ejemplos, documentación, datos de ejemplo) | Este proyecto | GPL-3.0-or-later con términos adicionales ([LICENSE](LICENSE), [NOTICE](NOTICE)) |
+| WadiLeaks v2.3 (MATLAB) | Este proyecto, `legacy/matlab-v2.3` | GPL-3.0-or-later con términos adicionales |
 | GeFolki | ONERA (E. Koeniguer, A. Plyer); traducido en `wadileaks/gefolki.py` | GPL-3.0-or-later |
 
 Los términos adicionales (artículo 7 de la GPL) obligan a que las copias y versiones modificadas conserven la atribución al autor, el archivo [NOTICE](NOTICE) y la referencia al artículo de *Sensors* 2022, y a que las versiones modificadas se identifiquen como tales. Todo se ofrece «tal cual», sin garantía de ningún tipo.
 
 ## Cómo citar
 
-> Sanchis Muñoz, J. (2026). *WadiLeaks 3: water-leak detection with thermal and multispectral imagery (T-VI method).* https://github.com/ikn00s/WadiLeaksPY
+> Sanchis Muñoz, J. (2026). *WadiLeaksPY v1.0: water-leak detection with thermal and multispectral imagery (T-VI method).* https://github.com/ikn00s/WadiLeaksPY
 
 junto con la publicación 1. Ver también [CITATION.cff](CITATION.cff).
 

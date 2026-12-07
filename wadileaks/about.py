@@ -21,10 +21,10 @@ CITATION = ("J.-C. Krapez, J. Sanchis Muñoz, et al., \"Multispectral Optical "
             "Remote Sensing for Water-Leak Detection\", Sensors 22(3):1057, "
             "2022. doi:10.3390/s22031057")
 
-ABOUT = f"""WadiLeaks {__version__}
+ABOUT = f"""WadiLeaksPY {__version__}
 Water-leak detection with thermal and multispectral imagery (T-VI method).
-New Python implementation of WadiLeaks v2.2 (MATLAB), developed within the
-H2020 WADI project (grant agreement No 689239).
+New Python version of WadiLeaks (MATLAB v2.2/v2.3), originally developed
+within the H2020 WADI project (grant agreement No 689239).
 
 Copyright (C) 2019-2026 {AUTHOR} <{EMAIL}>
 License GPL-3.0-or-later, with additional terms (see NOTICE).

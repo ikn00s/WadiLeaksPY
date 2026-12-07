@@ -1,4 +1,4 @@
-# WadiLeaks · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
+# WadiLeaksPY · Author: Javier Sanchis Muñoz <javio@javio.org> · https://github.com/ikn00s/WadiLeaksPY
 # SPDX-License-Identifier: GPL-3.0-or-later
 __pycache__/
 *.py[cod]
@@ -8,10 +8,11 @@ build/
 dist/
 .venv/
 venv/
-# Datos de vuelo y resultados: no se suben al repositorio
-data/
+# Datos de vuelo y resultados: solo se sube el conjunto de ejemplo
+data/*
+!data/example/
 salida*/
 out*/
 *.tif
 *.tiff
-!tests/data/*.tif
+!data/example/*.tif
